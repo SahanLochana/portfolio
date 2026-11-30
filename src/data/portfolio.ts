@@ -58,6 +58,11 @@ export const navLinks: NavLink[] = [
 export const heroData = {
   eyebrow: "PORTFOLIO",
   badge: "FLUTTER & FULL-STACK",
+  badges: [
+    { label: "Mobile Application Dev", tone: "gold" as const },
+    { label: "Web Application Dev", tone: "cyan" as const },
+    { label: "Backend Dev", tone: "crimson" as const },
+  ],
   title: "SAHAN LOCHANA",
   tagline:
     "Flutter and full-stack developer building clean mobile apps and reliable web applications.",

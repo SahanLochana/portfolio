@@ -2,14 +2,20 @@ import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import portraitImage from "@/assets/portrait.jpg";
 import { heroData } from "@/data/portfolio";
-import { FocusRotator } from "@/components/FocusRotator";
+import { RoleBadgeRotator } from "@/components/RoleBadgeRotator";
 import { InkButton } from "@/components/ui/InkButton";
 import { MangaPanel } from "@/components/ui/MangaPanel";
-import { SkewBadge } from "@/components/ui/SkewBadge";
 
 export function Hero() {
-  const { eyebrow, badge, title, tagline, focusCard, primaryCta, secondaryCta, profileCard } =
-    heroData;
+  const {
+    eyebrow,
+    badges,
+    title,
+    tagline,
+    primaryCta,
+    secondaryCta,
+    profileCard,
+  } = heroData;
 
   return (
     <section
@@ -28,7 +34,7 @@ export function Hero() {
               <span className="text-[#111111]" aria-hidden="true">
                 /
               </span>
-              <SkewBadge tone="gold">{badge}</SkewBadge>
+              <RoleBadgeRotator items={badges} />
             </div>
 
             <h1
@@ -41,9 +47,6 @@ export function Hero() {
             <p className="mt-5 max-w-[65ch] text-lg sm:text-xl leading-relaxed text-[#3A3A3A]">
               {tagline}
             </p>
-
-            {/* Focus Card with Horizontal Swipe Animation */}
-            <FocusRotator label={focusCard.label} roles={focusCard.roles} />
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
