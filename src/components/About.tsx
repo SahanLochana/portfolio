@@ -54,7 +54,7 @@ export function About() {
                 {highlights.map((item) => (
                   <div
                     key={item.label}
-                    className="border-2 border-[#111111] bg-white p-3.5 shadow-[4px_4px_0_#111111]"
+                    className="border-2 border-[#111111] bg-white bg-halftone p-3.5 shadow-[4px_4px_0_#111111]"
                   >
                     <dt className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
                       {item.label}

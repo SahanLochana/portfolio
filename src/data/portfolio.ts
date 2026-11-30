@@ -61,16 +61,14 @@ export const heroData = {
   title: "SAHAN LOCHANA",
   tagline:
     "Flutter and full-stack developer building clean mobile apps and reliable web applications.",
-  infoStrip: [
-    {
-      label: "UNIVERSITY",
-      value: "Sabaragamuwa University of Sri Lanka",
-    },
-    {
-      label: "FOCUS",
-      value: "Mobile & Full-Stack Development",
-    },
-  ],
+  focusCard: {
+    label: "FOCUS",
+    roles: [
+      "Mobile App Developer",
+      "Backend Developer",
+      "Web Developer",
+    ],
+  },
   primaryCta: {
     label: "VIEW PROJECTS",
     href: "#projects",

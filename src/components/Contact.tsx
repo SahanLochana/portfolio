@@ -122,7 +122,7 @@ export function Contact() {
                   href={links.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white p-4 shadow-[4px_4px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-[6px_6px_0_#111111] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-[4px_4px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-[6px_6px_0_#111111] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#111111] text-white">
@@ -148,7 +148,7 @@ export function Contact() {
                   href={links.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white p-4 shadow-[4px_4px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-[6px_6px_0_#111111] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-[4px_4px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-[6px_6px_0_#111111] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#0077B6] text-white">
@@ -170,7 +170,7 @@ export function Contact() {
                 </a>
 
                 {/* Email with Copy Button */}
-                <div className="border-2 border-[#111111] bg-white p-4 shadow-[4px_4px_0_#111111]">
+                <div className="border-2 border-[#111111] bg-white bg-halftone p-4 shadow-[4px_4px_0_#111111]">
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#E60039] text-white">
                       <Mail className="h-5 w-5" aria-hidden="true" />

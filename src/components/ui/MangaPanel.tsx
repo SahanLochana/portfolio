@@ -17,7 +17,8 @@ export function MangaPanel({
   variant = "default",
   interactive = false,
 }: MangaPanelProps) {
-  const surfaceClass = variant === "elevated" ? "bg-[#EFECE4]" : "bg-white";
+  const surfaceClass =
+    variant === "elevated" ? "bg-[#EFECE4]" : "bg-white bg-halftone";
   const interactiveClass = interactive
     ? "transition-[transform,box-shadow] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_#111111] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
     : "";

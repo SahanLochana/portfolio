@@ -72,7 +72,7 @@ export function Projects() {
                 </div>
 
                 {/* Action Links Footer */}
-                <div className="border-t-2 border-[#111111] bg-white px-5 py-4 sm:px-6 flex flex-wrap items-center gap-3">
+                <div className="border-t-2 border-[#111111] bg-white bg-halftone px-5 py-4 sm:px-6 flex flex-wrap items-center gap-3">
                   {hasGithub ? (
                     <InkButton
                       href={project.githubUrl!}

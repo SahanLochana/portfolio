@@ -1,13 +1,14 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, GraduationCap, Layers } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import portraitImage from "@/assets/portrait.jpg";
 import { heroData } from "@/data/portfolio";
+import { FocusRotator } from "@/components/FocusRotator";
 import { InkButton } from "@/components/ui/InkButton";
 import { MangaPanel } from "@/components/ui/MangaPanel";
 import { SkewBadge } from "@/components/ui/SkewBadge";
 
 export function Hero() {
-  const { eyebrow, badge, title, tagline, infoStrip, primaryCta, secondaryCta, profileCard } =
+  const { eyebrow, badge, title, tagline, focusCard, primaryCta, secondaryCta, profileCard } =
     heroData;
 
   return (
@@ -41,31 +42,8 @@ export function Hero() {
               {tagline}
             </p>
 
-            {/* 2-Cell Info Strip */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 border-2 border-[#111111] bg-white shadow-[6px_6px_0_#111111]">
-              {infoStrip.map((item, idx) => (
-                <div
-                  key={item.label}
-                  className={`p-4 ${
-                    idx === 0
-                      ? "border-b-2 sm:border-b-0 sm:border-r-2 border-[#111111]"
-                      : ""
-                  }`}
-                >
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
-                    {idx === 0 ? (
-                      <GraduationCap className="h-3.5 w-3.5 text-[#E60039]" aria-hidden="true" />
-                    ) : (
-                      <Layers className="h-3.5 w-3.5 text-[#0077B6]" aria-hidden="true" />
-                    )}
-                    <span>{item.label}</span>
-                  </div>
-                  <p className="mt-1.5 text-sm sm:text-base font-semibold text-[#111111]">
-                    {item.value}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {/* Focus Card with Horizontal Swipe Animation */}
+            <FocusRotator label={focusCard.label} roles={focusCard.roles} />
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
