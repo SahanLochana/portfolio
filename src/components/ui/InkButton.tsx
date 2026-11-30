@@ -42,19 +42,17 @@ const baseClasses =
  * Tactile ink-bordered button with hard offset shadow physics.
  */
 export function InkButton(props: InkButtonProps) {
-  const { children, variant = "primary", size = "md", className = "" } = props;
-  const composed = `${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
-
   if ("href" in props && props.href !== undefined) {
     const {
       href,
       external,
-      variant: _v,
-      size: _s,
-      className: _c,
-      children: _ch,
+      variant = "primary",
+      size = "md",
+      className = "",
+      children,
       ...anchorProps
     } = props;
+    const composed = `${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
     if (external) {
       return (
@@ -78,13 +76,14 @@ export function InkButton(props: InkButtonProps) {
   }
 
   const {
-    variant: _v,
-    size: _s,
-    className: _c,
-    children: _ch,
+    variant = "primary",
+    size = "md",
+    className = "",
+    children,
     type = "button",
     ...buttonProps
   } = props;
+  const composed = `${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
   return (
     <button type={type} className={composed} {...buttonProps}>

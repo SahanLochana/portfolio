@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, GraduationCap, Layers } from "lucide-react";
+import portraitImage from "@/assets/portrait.jpg";
 import { heroData } from "@/data/portfolio";
 import { InkButton } from "@/components/ui/InkButton";
 import { MangaPanel } from "@/components/ui/MangaPanel";
@@ -92,80 +94,15 @@ export function Hero() {
               </div>
 
               <div className="p-5 sm:p-6">
-                {/* Identity Row with Geometric Monogram Emblem */}
-                <div className="flex items-center gap-4 border-b-2 border-[#111111] pb-5">
-                  <div
-                    className="flex h-16 w-16 shrink-0 items-center justify-center border-2 border-[#111111] bg-white shadow-[4px_4px_0_#111111]"
-                    aria-hidden="true"
-                  >
-                    <svg
-                      viewBox="0 0 64 64"
-                      className="h-12 w-12"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <rect x="4" y="4" width="56" height="56" stroke="#111111" strokeWidth="3" />
-                      <polygon points="4,4 22,4 4,22" fill="#E60039" />
-                      <polygon points="60,60 42,60 60,42" fill="#0077B6" />
-                      <path
-                        d="M27 22H18V31H27V42H17"
-                        stroke="#111111"
-                        strokeWidth="4"
-                        strokeLinecap="square"
-                      />
-                      <path
-                        d="M36 22V42H47"
-                        stroke="#111111"
-                        strokeWidth="4"
-                        strokeLinecap="square"
-                      />
-                    </svg>
-                  </div>
-
-                  <div className="min-w-0">
-                    <h2 className="font-display italic text-3xl leading-none tracking-wide text-[#111111] uppercase">
-                      {profileCard.name}
-                    </h2>
-                    <p className="mt-1.5 text-sm font-medium leading-snug text-[#3A3A3A]">
-                      {profileCard.degree}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Core Focus List */}
-                <div className="mt-5">
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#68665E]">
-                      CORE FOCUS
-                    </span>
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#68665E]">
-                      SPECIALIZATION
-                    </span>
-                  </div>
-
-                  <ul className="space-y-2.5">
-                    {profileCard.coreFocus.map((focus) => (
-                      <li
-                        key={focus.area}
-                        className="flex items-center justify-between gap-3 border-2 border-[#111111] bg-white px-3.5 py-2.5 shadow-[3px_3px_0_#111111]"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-sm font-bold text-[#111111]">
-                            {focus.area}
-                          </p>
-                          <p className="truncate text-xs text-[#68665E]">
-                            {focus.detail}
-                          </p>
-                        </div>
-                        <SkewBadge
-                          tone={focus.tier === "Primary" ? "gold" : "cyan"}
-                          className="shrink-0"
-                        >
-                          {focus.tier}
-                        </SkewBadge>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="relative aspect-[4/5] w-full overflow-hidden border-2 border-[#111111] bg-[#EFECE4] shadow-[4px_4px_0_#111111]">
+                  <Image
+                    src={portraitImage}
+                    alt="Portrait of Sahan Lochana"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover object-top"
+                  />
                 </div>
               </div>
             </MangaPanel>
