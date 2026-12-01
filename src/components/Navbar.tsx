@@ -19,26 +19,31 @@ export function Navbar() {
   return (
     <header
       className={`sticky top-0 z-40 border-b-2 border-[#111111] transition-colors duration-150 ${
-        scrolled ? "bg-white/95 backdrop-blur-sm" : "bg-[#F6F4EE]/95 backdrop-blur-sm"
+        scrolled
+          ? "bg-white/95 backdrop-blur-sm"
+          : "bg-[#F6F4EE]/95 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 max-md:gap-2 px-4 sm:px-6 lg:px-8">
         {/* Brand Mark */}
         <Link
           href="#top"
-          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E60039]"
+          className="group flex min-w-0 items-center gap-3 max-md:gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E60039]"
           aria-label="Sahan Lochana — Back to top"
         >
-          <span className="flex h-9 w-9 items-center justify-center border-2 border-[#111111] bg-[#E60039] font-display italic text-xl leading-none text-white shadow-[3px_3px_0_#111111] transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#E60039] font-display italic text-xl leading-none text-white shadow-[3px_3px_0_#111111] transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
             {siteConfig.initials}
           </span>
-          <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-[#111111]">
+          <span className="whitespace-nowrap font-mono text-xs sm:text-sm font-bold tracking-widest max-md:tracking-wider max-[360px]:tracking-normal text-[#111111]">
             {siteConfig.brandName}
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6"
+        >
           <ul className="flex items-center gap-6">
             {navLinks.map((link) => (
               <li key={link.href}>

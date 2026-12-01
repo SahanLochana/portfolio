@@ -55,7 +55,7 @@ export function RoleBadgeRotator({ items }: RoleBadgeRotatorProps) {
 
   return (
     <span
-      className={`inline-flex items-center -skew-x-12 border-2 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest transition-colors duration-300 ${toneClasses[activeItem.tone]}`}
+      className={`inline-flex max-w-full min-w-0 items-center -skew-x-12 border-2 px-3 py-1 max-sm:px-2.5 max-sm:py-0.5 max-[360px]:px-2 font-mono text-xs max-sm:text-[10px] max-[360px]:text-[9.5px] font-bold uppercase tracking-widest max-sm:tracking-wider max-[360px]:tracking-normal transition-colors duration-300 ${toneClasses[activeItem.tone]}`}
     >
       {/* Screen-reader accessible list */}
       <span className="sr-only">

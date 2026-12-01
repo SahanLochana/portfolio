@@ -11,7 +11,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="py-20 md:py-24"
+      className="py-20 md:py-24 max-md:py-14 max-md:scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -20,7 +20,7 @@ export function About() {
           id="about-heading"
         />
 
-        <MangaPanel className="p-6 sm:p-8 lg:p-10">
+        <MangaPanel className="p-6 sm:p-8 lg:p-10 max-md:p-5!">
           <div className="mb-5">
             <SkewBadge tone="crimson">{badge}</SkewBadge>
           </div>
@@ -33,7 +33,7 @@ export function About() {
             {paragraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className="max-w-[65ch] text-base sm:text-lg leading-relaxed text-[#3A3A3A]"
+                className="max-w-[65ch] text-base sm:text-lg leading-relaxed text-[#3A3A3A] max-md:text-base! max-md:leading-relaxed"
               >
                 {paragraph}
               </p>

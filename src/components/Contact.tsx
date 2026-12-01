@@ -98,7 +98,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-20 md:py-24"
+      className="py-20 md:py-24 max-md:py-14 max-md:scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -111,7 +111,7 @@ export function Contact() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column — Direct Links */}
           <div className="lg:col-span-5 space-y-5">
-            <MangaPanel className="bg-halftone p-6">
+            <MangaPanel className="bg-halftone p-6 max-md:p-4">
               <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#68665E]">
                 DIRECT CHANNELS
               </h3>
@@ -122,17 +122,17 @@ export function Contact() {
                   href={links.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-ink-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 max-md:p-3 shadow-ink-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#111111] text-white">
                       <Github className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
+                      <p className="font-mono text-[11px] max-md:text-xs font-bold uppercase tracking-widest text-[#68665E]">
                         GITHUB
                       </p>
-                      <p className="truncate text-sm font-bold text-[#111111]">
+                      <p className="truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all text-sm font-bold text-[#111111]">
                         {links.githubLabel}
                       </p>
                     </div>
@@ -148,17 +148,17 @@ export function Contact() {
                   href={links.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-ink-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 max-md:p-3 shadow-ink-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#0077B6] text-white">
                       <Linkedin className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
+                      <p className="font-mono text-[11px] max-md:text-xs font-bold uppercase tracking-widest text-[#68665E]">
                         LINKEDIN
                       </p>
-                      <p className="truncate text-sm font-bold text-[#111111]">
+                      <p className="truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all text-sm font-bold text-[#111111]">
                         {links.linkedinLabel}
                       </p>
                     </div>
@@ -170,29 +170,29 @@ export function Contact() {
                 </a>
 
                 {/* Email with Copy Button */}
-                <div className="border-2 border-[#111111] bg-white bg-halftone p-4 shadow-ink-sm">
+                <div className="border-2 border-[#111111] bg-white bg-halftone p-4 max-md:p-3 shadow-ink-sm">
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#E60039] text-white">
                       <Mail className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
+                      <p className="font-mono text-[11px] max-md:text-xs font-bold uppercase tracking-widest text-[#68665E]">
                         EMAIL
                       </p>
                       <a
                         href={`mailto:${links.email}`}
-                        className="block truncate text-sm font-bold text-[#111111] hover:text-[#E60039]"
+                        className="block truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all text-sm font-bold text-[#111111] hover:text-[#E60039]"
                       >
                         {links.email}
                       </a>
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#111111]/15 pt-3">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#111111]/15 pt-3">
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 border-2 border-[#111111] bg-[#EFECE4] px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#111111] shadow-[3px_3px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:bg-white active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
+                      className="inline-flex shrink-0 max-md:min-h-11 items-center gap-1.5 border-2 border-[#111111] bg-[#EFECE4] px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#111111] shadow-[3px_3px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:bg-white active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
                     >
                       {copied ? (
                         <>
@@ -225,7 +225,7 @@ export function Contact() {
 
           {/* Right Column — Contact Form */}
           <div className="lg:col-span-7">
-            <MangaPanel className="p-6 sm:p-8">
+            <MangaPanel className="p-6 sm:p-8 max-md:p-4!">
               <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#68665E]">
                 SEND A MESSAGE
               </h3>
@@ -327,7 +327,7 @@ export function Contact() {
                       errors.message ? "contact-message-error" : undefined
                     }
                     placeholder="Tell me about your project or opportunity..."
-                    className="mt-2 w-full resize-y border-2 border-[#111111] bg-[#F6F4EE] px-4 py-2 text-base text-[#111111] placeholder:text-[#68665E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E60039]"
+                    className="mt-2 w-full resize-y border-2 border-[#111111] bg-[#F6F4EE] px-4 py-2 max-md:py-3 max-md:min-h-32 text-base text-[#111111] placeholder:text-[#68665E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E60039]"
                   />
                   {errors.message && (
                     <p
@@ -339,17 +339,18 @@ export function Contact() {
                   )}
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1 max-md:flex-col! max-md:items-stretch!">
                   <InkButton
                     type="submit"
                     variant="primary"
                     disabled={submitting}
+                    className="max-md:w-full max-md:min-h-12"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     <span>{submitting ? "Sending..." : "Send Message"}</span>
                   </InkButton>
 
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#68665E]">
+                  <span className="font-mono text-[11px] max-md:text-xs uppercase tracking-wider text-[#68665E] max-md:block max-md:text-center">
                     Opens default email client
                   </span>
                 </div>

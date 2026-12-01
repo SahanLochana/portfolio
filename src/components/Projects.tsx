@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,6 +17,7 @@ import { SkewBadge } from "@/components/ui/SkewBadge";
 export function Projects() {
   const [visibleCount, setVisibleCount] = useState(3);
   const [startIndex, setStartIndex] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const updateVisibleCount = () => {
@@ -55,10 +56,10 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-20 md:py-24"
+      className="py-20 md:py-24 max-md:py-14 max-md:scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 max-md:gap-4 md:flex-row md:items-end md:justify-between">
           <div className="[&>div]:mb-0">
             <SectionHeading
               number={projectsData.sectionNumber}
@@ -70,43 +71,71 @@ export function Projects() {
 
           {/* Carousel Arrow Controls */}
           {projects.length > 1 && (
-            <div className="flex items-center gap-3 self-start md:self-auto">
+            <div className="flex items-center gap-3 self-start md:self-auto max-md:w-full max-md:justify-between">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#68665E]">
-                {String(currentIndex + 1).padStart(2, "0")}&ndash;
-                {String(
-                  Math.min(projects.length, currentIndex + visibleCount),
-                ).padStart(2, "0")}{" "}
-                / {String(projects.length).padStart(2, "0")}
+                {visibleCount === 1
+                  ? `${String(currentIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`
+                  : `${String(currentIndex + 1).padStart(2, "0")}–${String(
+                      Math.min(projects.length, currentIndex + visibleCount),
+                    ).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`}
               </span>
 
-              <button
-                type="button"
-                onClick={handlePrev}
-                disabled={!canGoPrev}
-                aria-label="Previous projects"
-                className="inline-flex h-10 w-10 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  disabled={!canGoPrev}
+                  aria-label="Previous projects"
+                  className="inline-flex h-10 w-10 max-md:h-11 max-md:w-11 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
 
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={!canGoNext}
-                aria-label="Next projects"
-                className="inline-flex h-10 w-10 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  disabled={!canGoNext}
+                  aria-label="Next projects"
+                  className="inline-flex h-10 w-10 max-md:h-11 max-md:w-11 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
+                >
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           )}
         </div>
 
         {/* Horizontal 3-Card Viewport */}
-        <div className="mt-10 md:mt-12">
+        <div className="mt-10 md:mt-12 max-md:mt-5">
           <div
-            className="overflow-hidden pt-1 pl-1 pr-2.5 pb-2.5 -mt-1 -ml-1 -mr-2.5 -mb-2.5"
+            className="overflow-hidden touch-pan-y pt-1 pl-1 pr-2.5 pb-2.5 -mt-1 -ml-1 -mr-2.5 -mb-2.5"
             style={trackVars}
+            onTouchStart={(e) => {
+              const touch = e.touches[0];
+              if (!touch) return;
+              touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+            }}
+            onTouchEnd={(e) => {
+              if (!touchStartRef.current) return;
+              const touch = e.changedTouches[0];
+              if (!touch) {
+                touchStartRef.current = null;
+                return;
+              }
+              const deltaX = touch.clientX - touchStartRef.current.x;
+              const deltaY = touch.clientY - touchStartRef.current.y;
+              touchStartRef.current = null;
+
+              if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+                return;
+              }
+
+              if (deltaX < 0) {
+                handleNext();
+              } else {
+                handlePrev();
+              }
+            }}
           >
             <div
               className="flex items-stretch gap-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
@@ -170,13 +199,14 @@ export function Projects() {
                       </div>
 
                       {/* Action Links Footer */}
-                      <div className="border-t-2 border-[#111111] bg-white bg-halftone px-5 py-4 sm:px-6 flex flex-wrap items-center gap-3">
+                      <div className="border-t-2 border-[#111111] bg-white bg-halftone px-5 py-4 sm:px-6 flex flex-wrap items-center gap-3 max-md:grid max-md:grid-cols-2">
                         {hasGithub ? (
                           <InkButton
                             href={project.githubUrl!}
                             external
                             variant="secondary"
                             size="sm"
+                            className="max-md:w-full"
                           >
                             <Github
                               className="h-3.5 w-3.5"
@@ -187,10 +217,10 @@ export function Projects() {
                         ) : (
                           <span
                             aria-disabled="true"
-                            className="inline-flex items-center gap-1.5 border-2 border-[#111111]/30 bg-[#EFECE4]/60 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#68665E]"
+                            className="inline-flex items-center gap-1.5 border-2 border-[#111111]/30 bg-[#EFECE4]/60 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#68665E] max-md:w-full max-md:min-h-11 max-md:justify-center max-md:px-2"
                           >
                             <Github
-                              className="h-3.5 w-3.5"
+                              className="h-3.5 w-3.5 shrink-0"
                               aria-hidden="true"
                             />
                             <span>Coming Soon</span>
@@ -203,6 +233,7 @@ export function Projects() {
                             external
                             variant="primary"
                             size="sm"
+                            className="max-md:w-full"
                           >
                             <span>Live Demo</span>
                             <ArrowUpRight
@@ -213,9 +244,9 @@ export function Projects() {
                         ) : (
                           <span
                             aria-disabled="true"
-                            className="inline-flex items-center gap-1.5 border-2 border-[#111111]/30 bg-[#EFECE4]/60 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#68665E]"
+                            className="inline-flex items-center gap-1.5 border-2 border-[#111111]/30 bg-[#EFECE4]/60 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#68665E] max-md:w-full max-md:min-h-11 max-md:justify-center max-md:px-2"
                           >
-                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>Demo Soon</span>
                           </span>
                         )}
