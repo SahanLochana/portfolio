@@ -122,7 +122,7 @@ export function Contact() {
                   href={links.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-[4px_4px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-[6px_6px_0_#111111] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-ink-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#111111] text-white">
@@ -148,7 +148,7 @@ export function Contact() {
                   href={links.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-[4px_4px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-[6px_6px_0_#111111] motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+                  className="group flex items-center justify-between gap-3 border-2 border-[#111111] bg-white bg-halftone p-4 shadow-ink-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#0077B6] text-white">
@@ -170,7 +170,7 @@ export function Contact() {
                 </a>
 
                 {/* Email with Copy Button */}
-                <div className="border-2 border-[#111111] bg-white bg-halftone p-4 shadow-[4px_4px_0_#111111]">
+                <div className="border-2 border-[#111111] bg-white bg-halftone p-4 shadow-ink-sm">
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-[#111111] bg-[#E60039] text-white">
                       <Mail className="h-5 w-5" aria-hidden="true" />
@@ -192,7 +192,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 border-2 border-[#111111] bg-[#EFECE4] px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#111111] shadow-[3px_3px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:bg-white active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
+                      className="inline-flex items-center gap-1.5 border-2 border-[#111111] bg-[#EFECE4] px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#111111] shadow-[3px_3px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:bg-white active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
                     >
                       {copied ? (
                         <>
@@ -313,7 +313,7 @@ export function Contact() {
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={5}
+                    rows={2}
                     required
                     value={values.message}
                     onChange={(e) => {
@@ -327,7 +327,7 @@ export function Contact() {
                       errors.message ? "contact-message-error" : undefined
                     }
                     placeholder="Tell me about your project or opportunity..."
-                    className="mt-2 w-full resize-y border-2 border-[#111111] bg-[#F6F4EE] px-4 py-3 text-base text-[#111111] placeholder:text-[#68665E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E60039]"
+                    className="mt-2 w-full resize-y border-2 border-[#111111] bg-[#F6F4EE] px-4 py-2 text-base text-[#111111] placeholder:text-[#68665E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E60039]"
                   />
                   {errors.message && (
                     <p

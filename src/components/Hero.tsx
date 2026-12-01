@@ -75,7 +75,7 @@ export function Hero() {
               </div>
 
               <div className="p-5 sm:p-6">
-                <div className="relative aspect-[4/5] w-full overflow-hidden border-2 border-[#111111] bg-[#EFECE4] shadow-[4px_4px_0_#111111]">
+                <div className="relative aspect-4/5 w-full overflow-hidden border-2 border-[#111111] bg-[#EFECE4] shadow-ink-sm">
                   <Image
                     src={portraitImage}
                     alt="Portrait of Sahan Lochana"

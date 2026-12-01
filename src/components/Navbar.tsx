@@ -124,7 +124,7 @@ export function Navbar() {
           aria-expanded={drawerOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label="Open navigation menu"
-          className="inline-flex md:hidden h-10 w-10 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-[3px_3px_0_#111111] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-[transform,box-shadow] duration-150 cursor-pointer"
+          className="inline-flex md:hidden h-10 w-10 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-[3px_3px_0_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-[transform,box-shadow] duration-150 cursor-pointer"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -164,7 +164,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-[3px_3px_0_#111111] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-[3px_3px_0_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -177,7 +177,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setDrawerOpen(false)}
-                      className="flex items-center justify-between border-2 border-[#111111] bg-white px-4 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-[#111111] shadow-[4px_4px_0_#111111] transition-[transform,box-shadow,background-color] duration-150 hover:bg-[#EFECE4] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                      className="flex items-center justify-between border-2 border-[#111111] bg-white px-4 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color] duration-150 hover:bg-[#EFECE4] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
                     >
                       <span>{link.label}</span>
                       <span className="text-[#E60039]">{link.number}</span>

@@ -44,7 +44,7 @@ export function FocusRotator({ label, roles }: FocusRotatorProps) {
   };
 
   return (
-    <div className="mt-8 border-2 border-[#111111] bg-white bg-halftone p-4 sm:p-5 shadow-[6px_6px_0_#111111]">
+    <div className="mt-8 border-2 border-[#111111] bg-white bg-halftone p-4 sm:p-5 shadow-ink">
       <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
         <Layers className="h-3.5 w-3.5 text-[#0077B6]" aria-hidden="true" />
         <span>{label}</span>
