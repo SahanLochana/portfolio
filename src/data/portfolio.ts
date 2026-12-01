@@ -10,7 +10,11 @@ export interface CoreFocusItem {
   tier: "Primary" | "Core";
 }
 
-export type SkillCategory = "MOBILE" | "WEB & BACKEND" | "DATA & CLOUD";
+export type SkillCategory =
+  | "MOBILE"
+  | "WEB & BACKEND"
+  | "DATA & CLOUD"
+  | "TOOLS";
 
 export interface Skill {
   name: string;
@@ -40,9 +44,9 @@ export const siteConfig = {
   brandName: "SAHAN // LOCHANA",
   fullName: "Sahan Lochana",
   statusText: "OPEN FOR WORK",
-  title: "Sahan Lochana — Flutter & Full-Stack Developer",
+  title: "Sahan Lochana | Flutter Developer",
   description:
-    "Personal developer portfolio of Sahan Lochana, a Flutter and full-stack developer pursuing a BSc (Hons) in Computing & Information Systems at Sabaragamuwa University of Sri Lanka.",
+    "Portfolio of Sahan Lochana, a Flutter developer studying BSc (Hons) in Computing and Information Systems at Sabaragamuwa University of Sri Lanka. Builds offline-first mobile apps and full-stack systems.",
   url: "https://sahanlochana.dev",
 };
 
@@ -55,22 +59,18 @@ export const navLinks: NavLink[] = [
 
 export const heroData = {
   eyebrow: "PORTFOLIO",
-  badge: "FLUTTER & FULL-STACK",
+  badge: "FLUTTER DEVELOPER",
   badges: [
-    { label: "Mobile Application Dev", tone: "gold" as const },
-    { label: "Web Application Dev", tone: "cyan" as const },
-    { label: "Backend Dev", tone: "crimson" as const },
+    { label: "Flutter Developer", tone: "gold" as const },
+    { label: "Full-Stack Developer", tone: "cyan" as const },
+    { label: "Backend Developer", tone: "crimson" as const },
   ],
   title: "SAHAN LOCHANA",
   tagline:
-    "Flutter and full-stack developer building clean mobile apps and reliable web applications.",
+    "I build Flutter apps that work offline, and the backends behind them. Looking for a Flutter intern role.",
   focusCard: {
     label: "FOCUS",
-    roles: [
-      "Mobile App Developer",
-      "Backend Developer",
-      "Web Developer",
-    ],
+    roles: ["Flutter Developer", "Backend Developer", "Web Developer"],
   },
   primaryCta: {
     label: "VIEW PROJECTS",
@@ -83,27 +83,27 @@ export const heroData = {
   profileCard: {
     label: "DEVELOPER PROFILE",
     name: "Sahan Lochana",
-    degree: "BSc (Hons) Computing & Information Systems",
+    degree: "BSc (Hons) Computing and Information Systems",
     location: "Sri Lanka",
     coreFocus: [
       {
         area: "Mobile Development",
-        detail: "Flutter & Dart cross-platform apps",
+        detail: "Flutter, Dart & BLoC apps",
         tier: "Primary",
       },
       {
         area: "Backend Systems",
-        detail: "FastAPI & Python REST services",
+        detail: "FastAPI, REST APIs & WebSockets",
         tier: "Core",
       },
       {
         area: "Full-Stack Web",
-        detail: "Next.js, TypeScript & modern UI",
+        detail: "Next.js, React & Tailwind CSS",
         tier: "Core",
       },
       {
         area: "Databases & Cloud",
-        detail: "MongoDB, MySQL & Firebase",
+        detail: "SQLite, Firestore, MongoDB & MySQL",
         tier: "Core",
       },
     ] satisfies CoreFocusItem[],
@@ -114,10 +114,11 @@ export const aboutData = {
   sectionNumber: "01",
   sectionTitle: "About Me",
   badge: "INTRODUCTION",
-  headline: "Engineering practical mobile and web software with clarity and precision.",
+  headline: "I build software across the stack: mobile, web and backend.",
   paragraphs: [
-    "I am Sahan Lochana, a Flutter and full-stack developer pursuing a BSc (Hons) in Computing & Information Systems at Sabaragamuwa University of Sri Lanka.",
-    "My work focuses on building practical mobile applications and dependable full-stack web systems—from personal finance tools to collaborative university platforms—with clean architecture, maintainable code, and responsive interfaces.",
+    "I'm Sahan Lochana. I study BSc (Hons) in Computing and Information Systems at Sabaragamuwa University of Sri Lanka, and I build mobile apps, web apps and backend APIs.",
+    "I like working on every part of an app: the interface, the API and the database. I use Flutter for mobile, Next.js for web, and FastAPI or Firebase for the backend. I also care about offline support, role-based access and real-time updates.",
+    "I like taking a real problem and turning it into a simple app that works. I'm looking for an internship where I can work in a team, learn from experienced engineers and help ship apps people use.",
   ],
 };
 
@@ -126,24 +127,34 @@ export const skillCategories: Array<"ALL" | SkillCategory> = [
   "MOBILE",
   "WEB & BACKEND",
   "DATA & CLOUD",
+  "TOOLS",
 ];
 
 export const skills: Skill[] = [
   { name: "Flutter", category: "MOBILE" },
   { name: "Dart", category: "MOBILE" },
-  { name: "Python", category: "WEB & BACKEND" },
+
   { name: "JavaScript", category: "WEB & BACKEND" },
-  { name: "FastAPI", category: "WEB & BACKEND" },
   { name: "Next.js", category: "WEB & BACKEND" },
+  { name: "React", category: "WEB & BACKEND" },
+  { name: "Python", category: "WEB & BACKEND" },
+  { name: "FastAPI", category: "WEB & BACKEND" },
+  { name: "Java", category: "WEB & BACKEND" },
+
+  { name: "SQLite", category: "DATA & CLOUD" },
   { name: "MongoDB", category: "DATA & CLOUD" },
   { name: "MySQL", category: "DATA & CLOUD" },
   { name: "Firebase", category: "DATA & CLOUD" },
+
+  { name: "Figma", category: "TOOLS" },
+  { name: "Postman", category: "TOOLS" },
+  { name: "Docker", category: "TOOLS" },
 ];
 
 export const projectsData = {
   sectionNumber: "03",
   sectionTitle: "Projects",
-  subtitle: "Selected mobile and full-stack applications built to solve real problems.",
+  subtitle: "Three apps I built, from a solo Flutter app to a group capstone.",
 };
 
 export const projects: Project[] = [
@@ -152,18 +163,18 @@ export const projects: Project[] = [
     title: "Vault",
     category: "MOBILE",
     description:
-      "Personal money manager mobile app built with Flutter to track expenses, organize budgets, and review spending habits.",
-    stack: ["Flutter", "Dart", "Firebase"],
-    githubUrl: "",
+      "Personal finance app that tracks money across In Hand and In Bank wallets, with deposits and transfers. Works offline with SQLite. Has monthly pie chart breakdowns, budget limits and daily reminders. Still in progress.",
+    stack: ["Flutter", "BLoC", "SQLite"],
+    githubUrl: "https://github.com/SahanLochana/vault-money-manager-app",
     demoUrl: "",
   },
   {
     number: "02",
     title: "CIS UniXCloud",
-    category: "FULL-STACK",
+    category: "MOBILE",
     description:
-      "Academic resource hub for Computing & Information Systems students to organize and access study materials in one place.",
-    stack: ["Next.js", "FastAPI", "MongoDB"],
+      "Flutter app where students view, download and cache lecture notes, slides and recordings, sorted by module and semester. Has a PDF viewer and an admin board where approved contributors upload files.",
+    stack: ["Flutter", "Firebase Auth", "Firestore", "Storage"],
     githubUrl: "https://github.com/SahanLochana/CIS_UnixCloud",
     demoUrl: "",
   },
@@ -172,19 +183,9 @@ export const projects: Project[] = [
     title: "HallSync",
     category: "FULL-STACK",
     description:
-      "Lecture hall and timetable management system to coordinate room availability and reduce scheduling conflicts.",
-    stack: ["Next.js", "Python", "MySQL"],
-    githubUrl: "",
-    demoUrl: "",
-  },
-  {
-    number: "04",
-    title: "EventHub",
-    category: "MOBILE",
-    description:
-      "Event management system for seamless event planning, ticketing, and promotion.",
-    stack: ["Flutter", "Dart", "Firebase"],
-    githubUrl: "",
+      "Group capstone for lecture hall scheduling, used by students, lecturers and admins. I did the UI/UX, the admin dashboard, the FastAPI backend, MongoDB and deployment. It catches timetable clashes to stop double booking.",
+    stack: ["Next.js", "FastAPI", "MongoDB", "Flutter","JWT"],
+    githubUrl: "https://github.com/SahanLochana/Hallsync",
     demoUrl: "",
   },
 ];
@@ -193,12 +194,36 @@ export const contactData = {
   sectionNumber: "04",
   sectionTitle: "Contact",
   intro:
-    "Available for software engineering internships, freelance mobile or web projects, and technical collaborations.",
+    "I'm looking for a Flutter intern role. If you have an opening, or a project you want help with, send me a message.",
   links: {
     email: "w.sahanlochana@gmail.com",
     githubLabel: "github.com/SahanLochana",
     githubUrl: "https://github.com/SahanLochana",
     linkedinLabel: "linkedin.com/in/sahanlochana",
-    linkedinUrl: "https://www.linkedin.com/in/SahanLochana",
+    linkedinUrl: "https://www.linkedin.com/in/sahan-lochana",
   } satisfies ContactInfo,
 };
+
+/* Not rendered by any component yet. Add an Education section later if you want it. */
+
+export const educationData = [
+  {
+    title: "BSc (Hons) in Computing and Information Systems",
+    place: "Sabaragamuwa University of Sri Lanka",
+    period: "2024 - Present",
+  },
+  {
+    title: "G.C.E. Advanced Level, Physical Science Stream",
+    place: "Am/D.S. Senanayaka National College, Ampara",
+    period: "2019 - 2022",
+  },
+];
+
+export const awardsData = [
+  { title: "Certificate of Participation, AITHON", issuer: "Hemas", year: "2026" },
+];
+
+export const volunteeringData = [
+  "Volunteering Member, Leo Club of Sabaragamuwa University of Sri Lanka",
+  "Volunteering Member, IEEE WIE Affinity Group of Sabaragamuwa University of Sri Lanka",
+];

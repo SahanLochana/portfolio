@@ -7,14 +7,8 @@ import { InkButton } from "@/components/ui/InkButton";
 import { MangaPanel } from "@/components/ui/MangaPanel";
 
 export function Hero() {
-  const {
-    eyebrow,
-    badges,
-    title,
-    tagline,
-    primaryCta,
-    secondaryCta,
-  } = heroData;
+  const { eyebrow, badges, title, tagline, primaryCta, secondaryCta } =
+    heroData;
 
   return (
     <section
@@ -31,7 +25,10 @@ export function Hero() {
                 <span className="shrink-0 font-mono text-xs max-sm:text-[11px] max-[360px]:text-[10px] font-bold uppercase tracking-[0.2em] max-sm:tracking-[0.12em] max-[360px]:tracking-wider text-[#68665E]">
                   {eyebrow}
                 </span>
-                <span className="shrink-0 text-[#111111] max-sm:text-xs" aria-hidden="true">
+                <span
+                  className="shrink-0 text-[#111111] max-sm:text-xs"
+                  aria-hidden="true"
+                >
                   /
                 </span>
                 <RoleBadgeRotator items={badges} />
@@ -65,7 +62,7 @@ export function Hero() {
                 className="max-md:w-full max-md:min-h-12"
               >
                 <span>{secondaryCta.label}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </InkButton>
             </div>
           </div>

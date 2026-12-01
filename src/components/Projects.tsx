@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Clock,
   Github,
 } from "lucide-react";
 import { projects, projectsData } from "@/data/portfolio";
@@ -208,7 +207,11 @@ export function Projects() {
                       </div>
 
                       {/* Action Links Footer */}
-                      <div className="border-t-2 border-[#111111] bg-white bg-halftone px-5 py-4 sm:px-6 flex flex-wrap items-center gap-3 max-md:grid max-md:grid-cols-2">
+                      <div
+                        className={`border-t-2 border-[#111111] bg-white bg-halftone px-5 py-4 sm:px-6 flex flex-wrap items-center gap-3 max-md:grid ${
+                          hasDemo ? "max-md:grid-cols-2" : "max-md:grid-cols-1"
+                        }`}
+                      >
                         {hasGithub ? (
                           <InkButton
                             href={project.githubUrl!}
@@ -236,7 +239,7 @@ export function Projects() {
                           </span>
                         )}
 
-                        {hasDemo ? (
+                        {hasDemo && (
                           <InkButton
                             href={project.demoUrl!}
                             external
@@ -250,17 +253,6 @@ export function Projects() {
                               aria-hidden="true"
                             />
                           </InkButton>
-                        ) : (
-                          <span
-                            aria-disabled="true"
-                            className="inline-flex items-center gap-1.5 border-2 border-[#111111]/30 bg-[#EFECE4]/60 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#68665E] max-md:w-full max-md:min-h-11 max-md:justify-center max-md:px-2"
-                          >
-                            <Clock
-                              className="h-3.5 w-3.5 shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>Demo Soon</span>
-                          </span>
                         )}
                       </div>
                     </MangaPanel>
