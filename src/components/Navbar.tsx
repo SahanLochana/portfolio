@@ -59,17 +59,6 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-
-          {/* Status Pill */}
-          <div className="hidden lg:inline-flex items-center gap-2 border-2 border-[#111111] bg-[#EFECE4] px-3 py-1 shadow-[3px_3px_0_#111111]">
-            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16A34A] opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
-            </span>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
-              {siteConfig.statusText}
-            </span>
-          </div>
         </nav>
       </div>
     </header>
