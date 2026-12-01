@@ -14,9 +14,7 @@ export type SkillCategory = "MOBILE" | "WEB & BACKEND" | "DATA & CLOUD";
 
 export interface Skill {
   name: string;
-  tier: "Primary" | "Core";
   category: SkillCategory;
-  summary: string;
 }
 
 export interface Project {
@@ -121,11 +119,6 @@ export const aboutData = {
     "I am Sahan Lochana, a Flutter and full-stack developer pursuing a BSc (Hons) in Computing & Information Systems at Sabaragamuwa University of Sri Lanka.",
     "My work focuses on building practical mobile applications and dependable full-stack web systems—from personal finance tools to collaborative university platforms—with clean architecture, maintainable code, and responsive interfaces.",
   ],
-  highlights: [
-    { label: "DEGREE", value: "BSc (Hons) CIS" },
-    { label: "PRIMARY STACK", value: "Flutter · Next.js · FastAPI" },
-    { label: "AVAILABILITY", value: "Internships & Collaborations" },
-  ],
 };
 
 export const skillCategories: Array<"ALL" | SkillCategory> = [
@@ -136,60 +129,15 @@ export const skillCategories: Array<"ALL" | SkillCategory> = [
 ];
 
 export const skills: Skill[] = [
-  {
-    name: "Flutter",
-    tier: "Primary",
-    category: "MOBILE",
-    summary: "Cross-platform mobile interfaces with responsive layouts and state management.",
-  },
-  {
-    name: "Dart",
-    tier: "Primary",
-    category: "MOBILE",
-    summary: "Strongly typed client architecture and asynchronous mobile workflows.",
-  },
-  {
-    name: "Python",
-    tier: "Core",
-    category: "WEB & BACKEND",
-    summary: "Backend business logic, API development, and structured data processing.",
-  },
-  {
-    name: "JavaScript",
-    tier: "Core",
-    category: "WEB & BACKEND",
-    summary: "Interactive client-side scripting and modern full-stack web foundations.",
-  },
-  {
-    name: "FastAPI",
-    tier: "Core",
-    category: "WEB & BACKEND",
-    summary: "High-speed Python REST APIs with schema validation and OpenAPI docs.",
-  },
-  {
-    name: "Next.js",
-    tier: "Core",
-    category: "WEB & BACKEND",
-    summary: "App Router web applications with server rendering and clean routing.",
-  },
-  {
-    name: "MongoDB",
-    tier: "Core",
-    category: "DATA & CLOUD",
-    summary: "Flexible document schemas for academic and application data models.",
-  },
-  {
-    name: "MySQL",
-    tier: "Core",
-    category: "DATA & CLOUD",
-    summary: "Relational database design, constraints, and scheduling queries.",
-  },
-  {
-    name: "Firebase",
-    tier: "Core",
-    category: "DATA & CLOUD",
-    summary: "Authentication, cloud persistence, and real-time mobile synchronization.",
-  },
+  { name: "Flutter", category: "MOBILE" },
+  { name: "Dart", category: "MOBILE" },
+  { name: "Python", category: "WEB & BACKEND" },
+  { name: "JavaScript", category: "WEB & BACKEND" },
+  { name: "FastAPI", category: "WEB & BACKEND" },
+  { name: "Next.js", category: "WEB & BACKEND" },
+  { name: "MongoDB", category: "DATA & CLOUD" },
+  { name: "MySQL", category: "DATA & CLOUD" },
+  { name: "Firebase", category: "DATA & CLOUD" },
 ];
 
 export const projectsData = {
@@ -226,6 +174,16 @@ export const projects: Project[] = [
     description:
       "Lecture hall and timetable management system to coordinate room availability and reduce scheduling conflicts.",
     stack: ["Next.js", "Python", "MySQL"],
+    githubUrl: "",
+    demoUrl: "",
+  },
+  {
+    number: "04",
+    title: "EventHub",
+    category: "MOBILE",
+    description:
+      "Event management system for seamless event planning, ticketing, and promotion.",
+    stack: ["Flutter", "Dart", "Firebase"],
     githubUrl: "",
     demoUrl: "",
   },

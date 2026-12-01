@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { skillCategories, skills, type SkillCategory } from "@/data/portfolio";
 import { MangaPanel } from "@/components/ui/MangaPanel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SkewBadge } from "@/components/ui/SkewBadge";
 
 type FilterOption = "ALL" | SkillCategory;
 
@@ -100,28 +99,14 @@ export function Skills() {
             <MangaPanel
               key={skill.name}
               interactive
-              className="flex flex-col justify-between p-5"
+              className="flex flex-col justify-between gap-3 p-5"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
-                    {skill.category}
-                  </span>
-                  <SkewBadge
-                    tone={skill.tier === "Primary" ? "gold" : "cyan"}
-                  >
-                    {skill.tier}
-                  </SkewBadge>
-                </div>
-
-                <h3 className="mt-3 font-display italic text-3xl leading-none tracking-wide text-[#111111] uppercase">
-                  {skill.name}
-                </h3>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-[#3A3A3A]">
-                  {skill.summary}
-                </p>
-              </div>
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#68665E]">
+                {skill.category}
+              </span>
+              <h3 className="font-display italic text-3xl leading-none tracking-wide text-[#111111] uppercase">
+                {skill.name}
+              </h3>
             </MangaPanel>
           ))}
         </div>
