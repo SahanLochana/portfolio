@@ -14,7 +14,6 @@ export function Hero() {
     tagline,
     primaryCta,
     secondaryCta,
-    profileCard,
   } = heroData;
 
   return (
@@ -45,7 +44,7 @@ export function Hero() {
                 {title}
               </h1>
 
-              <p className="mt-5 max-md:mt-3 max-w-[65ch] text-lg sm:text-xl max-md:text-sm! max-md:leading-snug leading-relaxed text-[#3A3A3A]">
+              <p className="mt-5 max-md:mt-3 max-w-[65ch] text-lg sm:text-xl max-md:text-base! leading-relaxed text-[#3A3A3A]">
                 {tagline}
               </p>
             </div>
@@ -71,19 +70,9 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column — Structured Developer Profile Card */}
+          {/* Right Column — Developer Portrait Card */}
           <div className="lg:col-span-5 max-md:order-2 max-md:mx-auto max-md:w-full max-md:max-w-[260px]">
             <MangaPanel className="bg-halftone overflow-hidden">
-              {/* Top Profile Banner */}
-              <div className="flex items-center justify-between border-b-2 border-[#111111] bg-[#111111] px-5 py-3 max-md:px-4 max-md:py-2 text-white">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest">
-                  {profileCard.label}
-                </span>
-                <span className="font-mono text-xs font-bold text-[#D49200]">
-                  {profileCard.location}
-                </span>
-              </div>
-
               <div className="p-5 sm:p-6 max-md:p-3.5!">
                 <div className="relative aspect-4/5 w-full overflow-hidden border-2 border-[#111111] bg-[#EFECE4] shadow-ink-sm">
                   <Image
