@@ -52,6 +52,44 @@ export function Projects() {
     "--visible-cards": visibleCount,
   } as CSSProperties;
 
+  const counterText =
+    visibleCount === 1
+      ? `${String(currentIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`
+      : `${String(currentIndex + 1).padStart(2, "0")}–${String(
+          Math.min(projects.length, currentIndex + visibleCount),
+        ).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
+
+  const renderControls = (extraClassName: string) =>
+    projects.length > 1 ? (
+      <div className={`items-center gap-3 ${extraClassName}`}>
+        <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#68665E]">
+          {counterText}
+        </span>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handlePrev}
+            disabled={!canGoPrev}
+            aria-label="Previous projects"
+            className="inline-flex h-10 w-10 max-md:h-11 max-md:w-11 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            disabled={!canGoNext}
+            aria-label="Next projects"
+            className="inline-flex h-10 w-10 max-md:h-11 max-md:w-11 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    ) : null;
+
   return (
     <section
       id="projects"
@@ -69,44 +107,12 @@ export function Projects() {
             />
           </div>
 
-          {/* Carousel Arrow Controls */}
-          {projects.length > 1 && (
-            <div className="flex items-center gap-3 self-start md:self-auto max-md:w-full max-md:justify-between">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#68665E]">
-                {visibleCount === 1
-                  ? `${String(currentIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`
-                  : `${String(currentIndex + 1).padStart(2, "0")}–${String(
-                      Math.min(projects.length, currentIndex + visibleCount),
-                    ).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`}
-              </span>
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  disabled={!canGoPrev}
-                  aria-label="Previous projects"
-                  className="inline-flex h-10 w-10 max-md:h-11 max-md:w-11 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  disabled={!canGoNext}
-                  aria-label="Next projects"
-                  className="inline-flex h-10 w-10 max-md:h-11 max-md:w-11 items-center justify-center border-2 border-[#111111] bg-white text-[#111111] shadow-ink-sm transition-[transform,box-shadow,background-color,opacity] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#EFECE4] hover:shadow-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:bg-white motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0"
-                >
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
+          {/* Desktop Carousel Controls */}
+          {renderControls("hidden md:flex self-start md:self-auto")}
         </div>
 
         {/* Horizontal 3-Card Viewport */}
-        <div className="mt-10 md:mt-12 max-md:mt-5">
+        <div className="mt-10 md:mt-12 max-md:mt-6">
           <div
             className="overflow-hidden touch-pan-y pt-1 pl-1 pr-2.5 pb-2.5 -mt-1 -ml-1 -mr-2.5 -mb-2.5"
             style={trackVars}
@@ -126,7 +132,10 @@ export function Projects() {
               const deltaY = touch.clientY - touchStartRef.current.y;
               touchStartRef.current = null;
 
-              if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+              if (
+                Math.abs(deltaX) < 40 ||
+                Math.abs(deltaX) <= Math.abs(deltaY)
+              ) {
                 return;
               }
 
@@ -246,7 +255,10 @@ export function Projects() {
                             aria-disabled="true"
                             className="inline-flex items-center gap-1.5 border-2 border-[#111111]/30 bg-[#EFECE4]/60 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#68665E] max-md:w-full max-md:min-h-11 max-md:justify-center max-md:px-2"
                           >
-                            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <Clock
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
                             <span>Demo Soon</span>
                           </span>
                         )}
@@ -258,6 +270,9 @@ export function Projects() {
             </div>
           </div>
         </div>
+
+        {/* Mobile Carousel Controls (below card on mobile only) */}
+        {renderControls("mt-5 flex md:hidden w-full justify-between")}
       </div>
     </section>
   );

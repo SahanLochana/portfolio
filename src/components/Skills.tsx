@@ -57,7 +57,7 @@ export function Skills() {
         <div
           role="tablist"
           aria-label="Filter skills by category"
-          className="mb-8 flex flex-wrap gap-3 max-sm:grid max-sm:grid-cols-2"
+          className="mb-8 flex flex-wrap max-md:flex-nowrap gap-3 max-sm:gap-1.5"
         >
           {skillCategories.map((category, index) => {
             const isSelected = activeCategory === category;
@@ -75,7 +75,7 @@ export function Skills() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveCategory(category)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`border-2 border-[#111111] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-[transform,box-shadow,background-color,color] duration-150 cursor-pointer active:translate-x-0.5 active:translate-y-0.5 active:shadow-none motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0 max-md:min-h-11 max-sm:flex max-sm:w-full max-sm:items-center max-sm:justify-center max-sm:px-2 max-sm:text-center ${
+                className={`border-2 border-[#111111] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-[transform,box-shadow,background-color,color] duration-150 cursor-pointer active:translate-x-0.5 active:translate-y-0.5 active:shadow-none motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0 max-md:min-h-11 max-sm:inline-flex max-sm:items-center max-sm:justify-center max-sm:whitespace-nowrap max-sm:px-2 max-sm:text-[10px] max-sm:tracking-normal max-[360px]:px-1.5 max-[360px]:text-[9.5px] ${
                   isSelected
                     ? "bg-[#E60039] text-white shadow-ink-sm"
                     : "bg-white text-[#111111] shadow-ink-sm hover:bg-[#EFECE4] hover:-translate-x-0.5 hover:-translate-y-0.5 motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
