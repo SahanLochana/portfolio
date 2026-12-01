@@ -45,7 +45,7 @@ export function Hero() {
                 {title}
               </h1>
 
-              <p className="mt-5 max-md:mt-3 max-w-[65ch] text-lg sm:text-xl max-md:text-sm! max-md:leading-snug leading-relaxed text-[#3A3A3A]">
+              <p className="mt-5 max-md:mt-3 max-w-[65ch] text-lg sm:text-xl max-md:text-base! leading-relaxed text-[#3A3A3A]">
                 {tagline}
               </p>
             </div>
