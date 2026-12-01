@@ -18,7 +18,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b-2 border-[#111111] transition-colors duration-150 ${
+      className={`sticky top-0 z-40 border-b-2 border-[#111111] transition-colors duration-150 max-md:hidden ${
         scrolled
           ? "bg-white/95 backdrop-blur-sm"
           : "bg-[#F6F4EE]/95 backdrop-blur-sm"
