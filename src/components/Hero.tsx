@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import portraitImage from "@/assets/portrait.jpg";
 import { heroData } from "@/data/portfolio";
 import { RoleBadgeRotator } from "@/components/RoleBadgeRotator";
@@ -14,7 +14,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="py-16 sm:py-20 lg:py-24 max-md:py-6! max-md:scroll-mt-20"
+      className="py-12 sm:py-14 lg:py-16 max-md:pt-[calc(2.5rem+env(safe-area-inset-top))]! max-md:pb-8! max-md:scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 max-md:gap-5 lg:grid-cols-12 lg:gap-12">
