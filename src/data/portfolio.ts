@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import dockerCertificateImg from "@/assets/certificate_imgs/docker_certificate.jpeg";
+import dockerCertificateImg from "@/assets/certificate_imgs/docker_certificate.webp";
 
 export interface NavLink {
   number: string;
