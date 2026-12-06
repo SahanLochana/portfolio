@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import portraitImage from "@/assets/portrait.jpg";
 import { heroData } from "@/data/portfolio";
 import { RoleBadgeRotator } from "@/components/RoleBadgeRotator";
@@ -14,7 +14,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="py-16 sm:py-20 lg:py-24 max-md:py-6! max-md:scroll-mt-20"
+      className="py-12 sm:py-14 lg:py-16 max-md:pt-[calc(2.5rem+env(safe-area-inset-top))]! max-md:pb-8! max-md:scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 max-md:gap-5 lg:grid-cols-12 lg:gap-12">
@@ -68,7 +68,7 @@ export function Hero() {
           </div>
 
           {/* Right Column — Developer Portrait Card */}
-          <div className="lg:col-span-5 max-md:order-2 max-md:mx-auto max-md:w-full max-md:max-w-[260px]">
+          <div className="lg:col-span-5 max-md:order-2 max-md:mx-auto max-md:w-full max-md:max-w-65">
             <MangaPanel className="bg-halftone overflow-hidden">
               <div className="p-5 sm:p-6 max-md:p-3.5!">
                 <div className="relative aspect-4/5 w-full overflow-hidden border-2 border-[#111111] bg-[#EFECE4] shadow-ink-sm">

@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Github,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { projects, projectsData } from "@/data/portfolio";
 import { InkButton } from "@/components/ui/InkButton";
 import { MangaPanel } from "@/components/ui/MangaPanel";
@@ -93,7 +88,7 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-20 md:py-24 max-md:py-14 max-md:scroll-mt-20"
+      className="py-14 md:py-16 max-md:py-10 max-md:scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 max-md:gap-4 md:flex-row md:items-end md:justify-between">
@@ -106,12 +101,12 @@ export function Projects() {
             />
           </div>
 
-          {/* Desktop Carousel Controls */}
+          {/* Desktop Carousel Controls.... */}
           {renderControls("hidden md:flex self-start md:self-auto")}
         </div>
 
         {/* Horizontal 3-Card Viewport */}
-        <div className="mt-10 md:mt-12 max-md:mt-6">
+        <div className="mt-8 md:mt-10 max-md:mt-5">
           <div
             className="overflow-hidden touch-pan-y pt-1 pl-1 pr-2.5 pb-2.5 -mt-1 -ml-1 -mr-2.5 -mb-2.5"
             style={trackVars}

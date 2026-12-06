@@ -1,3 +1,6 @@
+import type { StaticImageData } from "next/image";
+import dockerCertificateImg from "@/assets/certificate_imgs/docker_certificate.jpeg";
+
 export interface NavLink {
   number: string;
   label: string;
@@ -31,6 +34,18 @@ export interface Project {
   demoUrl?: string;
 }
 
+export interface Certificate {
+  number: string;
+  title: string;
+  category: string;
+  issuer: string;
+  date: string;
+  skills: string[];
+  image: StaticImageData;
+  credentialId?: string;
+  credentialUrl?: string;
+}
+
 export interface ContactInfo {
   email: string;
   githubLabel: string;
@@ -54,7 +69,8 @@ export const navLinks: NavLink[] = [
   { number: "01", label: "About", href: "#about" },
   { number: "02", label: "Skills", href: "#skills" },
   { number: "03", label: "Projects", href: "#projects" },
-  { number: "04", label: "Contact", href: "#contact" },
+  { number: "04", label: "Certificates", href: "#certificates" },
+  { number: "05", label: "Contact", href: "#contact" },
 ];
 
 export const heroData = {
@@ -190,8 +206,30 @@ export const projects: Project[] = [
   },
 ];
 
-export const contactData = {
+export const certificatesData = {
   sectionNumber: "04",
+  sectionTitle: "Certificates",
+  subtitle: "Verified courses and professional credentials.",
+};
+
+export const certificates: Certificate[] = [
+  {
+    number: "01",
+    title: "Docker Foundations Professional Certificate",
+    category: "DEVOPS",
+    issuer: "LinkedIn Learning · Docker",
+    date: "Dec 2026",
+    skills: ["Containerization", "Docker Products"],
+    image: dockerCertificateImg,
+    credentialId:
+      "5e502fc6a299670efedf64c8a94f8d40f607f7cda7913f10fb750fb3f6225322",
+    credentialUrl:
+      "https://www.linkedin.com/learning/certificates/5e502fc6a299670efedf64c8a94f8d40f607f7cda7913f10fb750fb3f6225322?trk=share_certificate",
+  },
+];
+
+export const contactData = {
+  sectionNumber: "05",
   sectionTitle: "Contact",
   intro:
     "I'm looking for a Flutter intern role. If you have an opening, or a project you want help with, send me a message.",

@@ -16,12 +16,12 @@ export function SectionHeading({
   id,
 }: SectionHeadingProps) {
   return (
-    <div className="mb-10 md:mb-12 max-md:mb-8">
+    <div className="mb-8 md:mb-10 max-md:mb-6">
       <div className="flex items-center gap-3 mb-2">
         <span className="inline-block bg-[#111111] px-2.5 py-0.5 font-mono text-xs font-bold tracking-widest text-white">
           {number}
         </span>
-        <div className="h-[2px] w-12 bg-[#E60039]" aria-hidden="true" />
+        <div className="h-0.5 w-12 bg-[#E60039]" aria-hidden="true" />
       </div>
       <h2
         id={id}
