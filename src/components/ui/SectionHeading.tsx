@@ -21,7 +21,7 @@ export function SectionHeading({
         <span className="inline-block bg-[#111111] px-2.5 py-0.5 font-mono text-xs font-bold tracking-widest text-white">
           {number}
         </span>
-        <div className="h-[2px] w-12 bg-[#E60039]" aria-hidden="true" />
+        <div className="h-0.5 w-12 bg-[#E60039]" aria-hidden="true" />
       </div>
       <h2
         id={id}

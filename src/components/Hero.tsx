@@ -68,7 +68,7 @@ export function Hero() {
           </div>
 
           {/* Right Column — Developer Portrait Card */}
-          <div className="lg:col-span-5 max-md:order-2 max-md:mx-auto max-md:w-full max-md:max-w-[260px]">
+          <div className="lg:col-span-5 max-md:order-2 max-md:mx-auto max-md:w-full max-md:max-w-65">
             <MangaPanel className="bg-halftone overflow-hidden">
               <div className="p-5 sm:p-6 max-md:p-3.5!">
                 <div className="relative aspect-4/5 w-full overflow-hidden border-2 border-[#111111] bg-[#EFECE4] shadow-ink-sm">
