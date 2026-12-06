@@ -71,10 +71,7 @@ export function Certificates() {
     setStartIndex((prev) => Math.min(maxIndex, Math.min(prev, maxIndex) + 1));
   };
 
-  const openModal = (
-    certificate: Certificate,
-    trigger: HTMLElement | null,
-  ) => {
+  const openModal = (certificate: Certificate, trigger: HTMLElement | null) => {
     lastTriggerRef.current = trigger;
     setActiveCertificate(certificate);
   };
@@ -255,7 +252,7 @@ export function Certificates() {
 
                         {/* Action Links Footer */}
                         <div
-                          className={`border-t-2 border-[#111111] bg-white bg-halftone px-5 py-4 sm:px-6 flex flex-wrap items-center gap-3 max-md:grid ${
+                          className={`border-t-2 border-[#111111] bg-white bg-halftone px-5 py-4 sm:px-6 flex flex-nowrap items-center gap-3 max-md:grid ${
                             hasCredentialUrl
                               ? "max-md:grid-cols-2"
                               : "max-md:grid-cols-1"
@@ -266,12 +263,13 @@ export function Certificates() {
                             onClick={(e) =>
                               openModal(certificate, e.currentTarget)
                             }
+                            aria-label={`View ${certificate.title}`}
                             variant="secondary"
                             size="sm"
-                            className="max-md:w-full"
+                            className="whitespace-nowrap max-md:w-full"
                           >
                             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>View Certificate</span>
+                            <span>View</span>
                           </InkButton>
 
                           {hasCredentialUrl && (
@@ -280,7 +278,7 @@ export function Certificates() {
                               external
                               variant="primary"
                               size="sm"
-                              className="max-md:w-full"
+                              className="whitespace-nowrap max-md:w-full"
                             >
                               <span>Verify</span>
                               <ArrowUpRight

@@ -223,7 +223,8 @@ export const certificates: Certificate[] = [
     image: dockerCertificateImg,
     credentialId:
       "5e502fc6a299670efedf64c8a94f8d40f607f7cda7913f10fb750fb3f6225322",
-    credentialUrl: "",
+    credentialUrl:
+      "https://www.linkedin.com/learning/certificates/5e502fc6a299670efedf64c8a94f8d40f607f7cda7913f10fb750fb3f6225322?trk=share_certificate",
   },
 ];
 
