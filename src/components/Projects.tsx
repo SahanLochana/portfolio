@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Github,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { projects, projectsData } from "@/data/portfolio";
 import { InkButton } from "@/components/ui/InkButton";
 import { MangaPanel } from "@/components/ui/MangaPanel";
@@ -106,7 +101,7 @@ export function Projects() {
             />
           </div>
 
-          {/* Desktop Carousel Controls */}
+          {/* Desktop Carousel Controls.... */}
           {renderControls("hidden md:flex self-start md:self-auto")}
         </div>
 
