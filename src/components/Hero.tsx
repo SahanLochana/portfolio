@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDownRight } from "lucide-react";
-import portraitImage from "@/assets/portrait.jpg";
+import portraitImage from "@/assets/portrait.webp";
 import { heroData } from "@/data/portfolio";
 import { RoleBadgeRotator } from "@/components/RoleBadgeRotator";
 import { InkButton } from "@/components/ui/InkButton";
